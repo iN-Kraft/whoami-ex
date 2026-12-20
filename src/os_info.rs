@@ -1,36 +1,42 @@
 use std::env::var;
+use crate::compatibility_layer::CompatibilityLayer;
+use crate::virtualization::Virtualization;
 
 pub struct OsInfo {
     username: Option<String>,
+    compatibility_layer: CompatibilityLayer,
+    virtualization: Virtualization
 }
 
 impl OsInfo {
-    fn capitalize_word(word: &str) -> String {
-        let mut chars = word.chars();
-        match chars.next() {
-            None => String::new(),
-            Some(first) => first.to_uppercase().chain(chars).collect(),
-        }
-    }
-
-    fn capitalize_words(input: &str) -> String {
-        input.split_whitespace().map(Self::capitalize_word).collect::<Vec<_>>().join(" ")
-    }
 
     pub fn username(&self) -> Option<&str> {
         self.username.as_deref()
     }
+
+    pub fn compatibility_layer(&self) -> CompatibilityLayer {
+        self.compatibility_layer
+    }
+
+    pub fn virtualization(&self) -> Virtualization {
+        self.virtualization
+    }
+
+    fn detect_username() -> Option<String> {
+        ["USER", "LOGNAME", "USERNAME", "WINEUSERNAME"].into_iter().find_map(|key| {
+            let value = var(key).ok()?;
+            (!value.is_empty()).then_some(value)
+        })
+    }
+
 }
 
 impl Default for OsInfo {
     fn default() -> Self {
-        let username = ["USER", "LOGNAME", "USERNAME"].into_iter().find_map(|key| {
-            let value = var(key).ok()?;
-            let capitalized = OsInfo::capitalize_words(&value);
-
-            (!capitalized.is_empty()).then_some(capitalized)
-        });
-
-        Self { username }
+        Self {
+            username: Self::detect_username(),
+            compatibility_layer: CompatibilityLayer::default(),
+            virtualization: Virtualization::default()
+        }
     }
 }

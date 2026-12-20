@@ -1,6 +1,8 @@
 pub mod os_info;
 pub mod steam_info;
 pub mod steam_install;
+pub mod virtualization;
+pub mod compatibility_layer;
 
 pub use os_info::OsInfo;
 pub use steam_info::SteamInfo;
