@@ -15,13 +15,6 @@ impl Virtualization {
         }
     }
 
-    pub(crate) const fn none() -> Self {
-        Self {
-            is_vm: false,
-            is_container: false
-        }
-    }
-
     pub fn is_none_detected(&self) -> bool {
         !self.is_vm() && !self.is_container()
     }

@@ -1,0 +1,9 @@
+language = "C"
+cpp_compat = true
+no_includes = false
+
+[enum]
+prefix_with_name = true
+
+[parse]
+parse_deps = false

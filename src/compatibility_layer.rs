@@ -1,3 +1,4 @@
+#[cfg(target_os = "windows")]
 use std::env::var_os;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -9,6 +10,7 @@ pub enum CompatibilityLayer {
 
 impl CompatibilityLayer {
 
+    #[cfg(target_os = "windows")]
     const PROTON_VARS: &[&str] = &[
         "STEAM_COMPAT_DATA_PATH",
         "STEAM_COMPAT_CLIENT_INSTALL_PATH",
@@ -38,8 +40,4 @@ impl CompatibilityLayer {
     fn detect_proton() -> bool {
         Self::PROTON_VARS.into_iter().any(|key| var_os(key).is_some())
     }
-}
-
-impl Default for CompatibilityLayer {
-    fn default() -> Self { CompatibilityLayer::Native }
 }
