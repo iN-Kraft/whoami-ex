@@ -6,21 +6,25 @@ use std::path::{Path, PathBuf};
 pub enum SteamInstall {
     Native(PathBuf),
     Flatpak(PathBuf),
+    Snap(PathBuf),
     Custom(PathBuf)
 }
 
 impl SteamInstall {
-    pub fn root(&self) -> &Path {
+    pub(crate) fn root(&self) -> &Path {
         match self {
-            Self::Native(path) | Self::Flatpak(path) | Self::Custom(path) => path
+            Self::Native(path)
+            | Self::Flatpak(path)
+            | Self::Snap(path)
+            | Self::Custom(path) => path
         }
     }
 
-    pub fn loginusers_path(&self) -> PathBuf {
+    pub(crate) fn loginusers_path(&self) -> PathBuf {
         self.root().join("config").join("loginusers.vdf")
     }
 
-    pub fn userdata_path(&self) -> PathBuf {
+    pub(crate) fn userdata_path(&self) -> PathBuf {
         self.root().join("userdata")
     }
 
@@ -58,7 +62,9 @@ impl SteamInstall {
                 Self::Native(home.join(".local/share/Steam")),
                 Self::Native(home.join(".steam/steam")),
                 Self::Flatpak(home.join(".var/app/com.valvesoftware.Steam/.local/share/Steam")),
-                Self::Flatpak(home.join(".var/app/com.valvesoftware.Steam/.steam/steam"))
+                Self::Flatpak(home.join(".var/app/com.valvesoftware.Steam/.steam/steam")),
+                Self::Snap(home.join("snap/steam/common/.local/share/Steam")),
+                Self::Snap(home.join("snap/steam/common/.steam/steam")),
             ]);
         }
 

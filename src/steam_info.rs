@@ -182,6 +182,10 @@ impl SteamInfo {
         self.installs.iter().any(|install| matches!(install, SteamInstall::Flatpak(_)))
     }
 
+    pub fn is_snap(&self) -> bool {
+        self.installs.iter().any(|install| matches!(install, SteamInstall::Snap(_)))
+    }
+
     pub fn is_custom(&self) -> bool {
         self.installs.iter().any(|install| matches!(install, SteamInstall::Custom(_)))
     }
