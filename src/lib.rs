@@ -4,6 +4,7 @@ pub mod steam_install;
 pub mod virtualization;
 pub mod compatibility_layer;
 pub mod distro;
+pub mod streaming;
 
 #[cfg(feature = "ffi")]
 mod ffi;

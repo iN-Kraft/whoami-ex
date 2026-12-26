@@ -6,6 +6,7 @@ edition = "2024"
 [dependencies]
 steam-vdf-parser = "0.1.2"
 vmaware = { git = "https://github.com/btwmarcel/vmaware-rs" }
+sysinfo = { version = "0.40.5", default-features = false, features = ["system"] }
 
 [lib]
 crate-type = ["rlib", "cdylib", "staticlib"]
