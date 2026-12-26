@@ -8,6 +8,9 @@ steam-vdf-parser = "0.1.2"
 vmaware = { git = "https://github.com/btwmarcel/vmaware-rs" }
 sysinfo = { version = "0.40.5", default-features = false, features = ["system"] }
 
+[target.'cfg(target_os = "windows")'.dependencies]
+winreg = "0.56.0"
+
 [lib]
 crate-type = ["rlib", "cdylib", "staticlib"]
 

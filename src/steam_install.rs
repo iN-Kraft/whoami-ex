@@ -59,12 +59,21 @@ impl SteamInstall {
 
         if let Some(home) = home_dir() {
             candidates.extend([
+                // Native
                 Self::Native(home.join(".local/share/Steam")),
                 Self::Native(home.join(".steam/steam")),
+                Self::Native(home.join(".steam/debian-installation")),
+                Self::Native(home.join(".steam/root")),
+
+                // Flatpak
                 Self::Flatpak(home.join(".var/app/com.valvesoftware.Steam/.local/share/Steam")),
                 Self::Flatpak(home.join(".var/app/com.valvesoftware.Steam/.steam/steam")),
+                Self::Flatpak(home.join(".var/app/com.valvesoftware.Steam/.steam/root")),
+
+                // Snap
                 Self::Snap(home.join("snap/steam/common/.local/share/Steam")),
                 Self::Snap(home.join("snap/steam/common/.steam/steam")),
+                Self::Snap(home.join("snap/steam/common/.steam/root")),
             ]);
         }
 
@@ -78,7 +87,22 @@ impl SteamInstall {
 
     #[cfg(target_os = "windows")]
     fn platform_candidates() -> Vec<Self> {
+        use winreg::enums::*;
+        use winreg::RegKey;
+
         let mut candidates = Vec::new();
+
+        if let Ok(key) = RegKey::predef(HKEY_CURRENT_USER).open_subkey(r"Software\Valve\Steam") {
+            if let Ok(path) = key.get_value::<String, _>("SteamPath") {
+                candidates.push(Self::Native(PathBuf::from(path)));
+            }
+        }
+
+        if let Ok(key) = RegKey::predef(HKEY_LOCAL_MACHINE).open_subkey(r"SOFTWARE\WOW6432Node\Valve\Steam") {
+            if let Ok(path) = key.get_value::<String, _>("InstallPath") {
+                candidates.push(Self::Native(PathBuf::from(path)));
+            }
+        }
 
         if let Some(pf86) = var_os("ProgramFiles(x86)") {
             candidates.push(Self::Native(PathBuf::from(pf86).join("Steam")));
