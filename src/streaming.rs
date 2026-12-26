@@ -28,7 +28,7 @@ impl StreamingSoftware {
         })
     }
 
-    pub fn is_streaming() -> bool {
+    pub fn is_running() -> bool {
         Self::detect().is_some()
     }
 
